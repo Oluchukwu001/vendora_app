@@ -1,0 +1,27 @@
+package vendora.app.productVariant.service;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.stereotype.Service;
+
+import lombok.RequiredArgsConstructor;
+import vendora.app.productVariant.dtos.ProductVariantResponse;
+import vendora.app.productVariant.util.ProductVariant;
+import vendora.app.productVariant.util.ProductVariantRepository;
+
+@Service
+@RequiredArgsConstructor
+public class SearchProductVariant {
+    private final ProductVariantRepository productVariantRepository;
+
+    public List<ProductVariantResponse> searchProductVariant(
+            BigDecimal minPrice, BigDecimal maxPrice) {
+        Specification<ProductVariant> specification = Specification.unrestricted();
+        specification.and(ProductVariantSpecification.hasMinPrice(minPrice))
+                .and(ProductVariantSpecification.hasMaxPrice(maxPrice));
+        return productVariantRepository.findAll(specification).stream()
+                .map(ProductVariantResponse::toProductVariantResponse).toList();
+    }
+}
