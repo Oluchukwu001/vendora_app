@@ -25,4 +25,10 @@ public class ProductVariantSpecification {
             return cb.greaterThanOrEqualTo(root.get("price"), maxPrice);
         };
     }
+
+    public static Specification<ProductVariant> isAvailableForSale() {
+        return (root, query, cb) -> cb.and(
+                cb.isTrue(root.get("active")),
+                cb.greaterThan(root.get("stock"), 0));
+    }
 }

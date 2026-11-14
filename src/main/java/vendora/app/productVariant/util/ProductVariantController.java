@@ -1,9 +1,6 @@
 package vendora.app.productVariant.util;
 
-import org.springframework.web.bind.annotation.RestController;
-
 import lombok.RequiredArgsConstructor;
-
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -11,9 +8,9 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-
 import vendora.app.productVariant.dtos.ProductVariantRequest;
 import vendora.app.productVariant.dtos.ProductVariantResponse;
+import vendora.app.productVariant.service.ChangeProductVariantStatus;
 import vendora.app.productVariant.service.CreateProductvariant;
 import vendora.app.productVariant.service.DeleteProductVariant;
 import vendora.app.productVariant.service.GetProductVariant;
@@ -30,6 +27,7 @@ public class ProductVariantController {
     private final DeleteProductVariant deleteProductVariant;
     private final SearchProductVariant searchProductVariant;
     private final GetProductVariant getProductVariant;
+    private final ChangeProductVariantStatus changeProductVariantStatus;
 
     // CREATE PRODUCT VARIANT
     @PostMapping
@@ -66,11 +64,19 @@ public class ProductVariantController {
         return deleteProductVariant.execute(productVariantId);
     }
 
-    // GETE PRODUCTVARIANT BY ID 
-    @ResponseStatus (HttpStatus.OK)
+    // GETE PRODUCTVARIANT BY ID
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/{productVariantId}")
-    public ProductVariantResponse getProductVariant(@PathVariable Long productVariantId){
+    public ProductVariantResponse getProductVariant(@PathVariable Long productVariantId) {
         return getProductVariant.execute(productVariantId);
     }
-}
 
+    @PatchMapping("/{productVariantId}/status")
+    public String changeProductVariantStatus(
+            @PathVariable Long productVariantId,
+            @RequestParam boolean active) {
+
+        return changeProductVariantStatus.execute(
+                productVariantId, active);
+    }
+}

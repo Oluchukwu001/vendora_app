@@ -38,12 +38,15 @@ public class ProductVariant extends BaseEntity {
     private BigDecimal price;
 
     @NotBlank(message = "SKU is required")
-    @Column(unique = true, nullable = false,updatable = false)
+    @Column(unique = true, nullable = false, updatable = false)
     private String sku;
 
     @Min(value = 0, message = "Stock cannot be negative")
     @Column(nullable = false)
     private int stock;
+
+    @Column(nullable = false)
+    private boolean active = true;
 
     @ElementCollection
     private List<String> imageUrlList = new ArrayList<>();

@@ -20,7 +20,8 @@ public class SearchProductVariant {
             BigDecimal minPrice, BigDecimal maxPrice) {
         Specification<ProductVariant> specification = Specification.unrestricted();
         specification.and(ProductVariantSpecification.hasMinPrice(minPrice))
-                .and(ProductVariantSpecification.hasMaxPrice(maxPrice));
+                .and(ProductVariantSpecification.hasMaxPrice(maxPrice))
+                .and(ProductVariantSpecification.isAvailableForSale());
         return productVariantRepository.findAll(specification).stream()
                 .map(ProductVariantResponse::toProductVariantResponse).toList();
     }
