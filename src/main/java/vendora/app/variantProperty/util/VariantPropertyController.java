@@ -27,7 +27,7 @@ public class VariantPropertyController {
     private final DeleteVariantProperty deleteVariantProperty;
     private final GetVariantProperty getVariantProperty;
 
-    // CREATE
+    // CREATE Variant Property
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public VariantPropertyResponse createVariantProperty(
