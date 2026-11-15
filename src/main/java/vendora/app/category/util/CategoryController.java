@@ -1,8 +1,8 @@
 package vendora.app.category.util;
 
-
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,7 +24,6 @@ import vendora.app.category.service.DeleteCategoryById;
 import vendora.app.category.service.GetCategoryById;
 import vendora.app.category.service.Updatecategory;
 import vendora.app.category.service.CategorySearch;
-
 
 @RestController
 @RequestMapping("/api/v1/categories")
@@ -73,15 +72,18 @@ public class CategoryController {
 
     // SEARCH CATEGORIES
     @GetMapping
-    public List<CategoryResponse> searchCategories(
+    public Page<CategoryResponse> searchCategories(
             @RequestParam(required = false) String name,
             @RequestParam(required = false) String description,
-            @RequestParam(required = false) Long categoryParentId) {
+            @RequestParam(required = false) Long categoryParentId,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "0") int page) {
+        Pageable pageable = PageRequest.of(page, size);
 
         return categorySearch.searchCategory(
                 name,
                 description,
-                categoryParentId
-        );
+                categoryParentId,
+                pageable);
     }
 }

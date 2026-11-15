@@ -5,6 +5,9 @@ import lombok.RequiredArgsConstructor;
 import java.math.BigDecimal;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -49,11 +52,15 @@ public class ProductVariantController {
 
     // SEARCH PRODUCT VARIANTS BY PRICE
     @GetMapping
-    public List<ProductVariantResponse> searchProductVariant(
+    public Page<ProductVariantResponse> searchProductVariant(
             @RequestParam(required = false) BigDecimal minPrice,
-            @RequestParam(required = false) BigDecimal maxPrice) {
+            @RequestParam(required = false) BigDecimal maxPrice,
+            @RequestParam (defaultValue = "10") int size,
+            @RequestParam (defaultValue = "0") int page
+        ) {
+            Pageable  pageable = PageRequest.of(page, size);
 
-        return searchProductVariant.searchProductVariant(minPrice, maxPrice);
+        return searchProductVariant.searchProductVariant(minPrice, maxPrice,pageable);
     }
 
     // DELETE PRODUCT VARIANT
@@ -64,7 +71,7 @@ public class ProductVariantController {
         return deleteProductVariant.execute(productVariantId);
     }
 
-    // GETE PRODUCTVARIANT BY ID
+    // GET PRODUCTVARIANT BY ID
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/{productVariantId}")
     public ProductVariantResponse getProductVariant(@PathVariable Long productVariantId) {

@@ -2,6 +2,10 @@ package vendora.app.store.util;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -60,7 +64,7 @@ public class StoreController {
     // SEARCH STORES
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/search")
-    public List<Store> searchStore(
+    public Page<StoreResponse> searchStore(
             @RequestParam(required = false) String name,
             @RequestParam(required = false) String email,
             @RequestParam(required = false) String phoneNumber,
@@ -68,8 +72,11 @@ public class StoreController {
             @RequestParam(required = false) String state,
             @RequestParam(required = false) String LGA,
             @RequestParam(required = false) String town,
-            @RequestParam(required = false) String zipcode) {
-
+            @RequestParam(required = false) String zipcode,
+            @RequestParam (defaultValue = "10")int size,
+            @RequestParam (defaultValue = "0") int page
+        ) {
+            Pageable pageable = PageRequest.of(page, size,Sort.by("name").ascending());
         return storeSearch.searchStore(
                 name,
                 email,
@@ -78,6 +85,8 @@ public class StoreController {
                 state,
                 LGA,
                 town,
-                zipcode);
+                zipcode,
+                pageable
+            );
     }
 }

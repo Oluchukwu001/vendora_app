@@ -3,6 +3,8 @@ package vendora.app.productVariant.service;
 import java.math.BigDecimal;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
@@ -16,13 +18,13 @@ import vendora.app.productVariant.util.ProductVariantRepository;
 public class SearchProductVariant {
     private final ProductVariantRepository productVariantRepository;
 
-    public List<ProductVariantResponse> searchProductVariant(
-            BigDecimal minPrice, BigDecimal maxPrice) {
+    public Page<ProductVariantResponse> searchProductVariant(
+            BigDecimal minPrice, BigDecimal maxPrice, Pageable pageable) {
         Specification<ProductVariant> specification = Specification.unrestricted();
         specification.and(ProductVariantSpecification.hasMinPrice(minPrice))
                 .and(ProductVariantSpecification.hasMaxPrice(maxPrice))
                 .and(ProductVariantSpecification.isAvailableForSale());
-        return productVariantRepository.findAll(specification).stream()
-                .map(ProductVariantResponse::toProductVariantResponse).toList();
+        return productVariantRepository.findAll(specification, pageable)
+                .map(ProductVariantResponse::toProductVariantResponse);
     }
 }
