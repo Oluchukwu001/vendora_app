@@ -20,4 +20,5 @@ public class Address extends BaseEntity {
     private String LGA;
     private String town;
     private String zipcode;
+    private String stateOfOrigin;
 }

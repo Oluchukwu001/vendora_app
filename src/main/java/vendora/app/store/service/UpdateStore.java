@@ -6,10 +6,12 @@ import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import vendora.app.address.util.Address;
 import vendora.app.exception.BadRequestException;
+import vendora.app.exception.UnauthorizedException;
 import vendora.app.store.dtos.StoreRequest;
 import vendora.app.store.dtos.StoreResponse;
 import vendora.app.store.util.Store;
 import vendora.app.store.util.StoreRepository;
+import vendora.app.storeOwner.util.StoreOwner;
 import vendora.app.util.ServiceUtil;
 import vendora.app.util.ValidationUtil;
 
@@ -17,13 +19,18 @@ import vendora.app.util.ValidationUtil;
 @RequiredArgsConstructor
 public class UpdateStore {
     private final StoreRepository storeRepository;
-    @Transactional 
+
+    @Transactional
     public StoreResponse execute(Long storeID, StoreRequest request) {
         ValidationUtil.requirePositive(storeID, "Store ID must be positive");
         Store store = fetchStore(storeID);
         Address address = store.getAddress();
         if (address == null) {
             throw new BadRequestException("Store address not found");
+        }
+        StoreOwner storeOwner = store.getStoreOwner();
+        if (storeOwner.getId() != request.storeOwnerId()) {
+            throw new UnauthorizedException("Can't update store not belonging to you");
         }
         ServiceUtil.setIfPresent(request.LGA(), address::setLGA);
         ServiceUtil.setIfPresent(request.country(), address::setCountry);

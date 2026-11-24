@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
@@ -25,11 +24,11 @@ import vendora.app.productVariant.util.ProductVariant;
 import vendora.app.store.util.Store;
 import vendora.app.util.BaseEntity;
 
-@Entity 
-@Getter 
+@Entity
+@Getter
 @Setter
-@NoArgsConstructor 
-@AllArgsConstructor 
+@NoArgsConstructor
+@AllArgsConstructor
 public class Product extends BaseEntity {
     @NotBlank(message = "Product name is required")
     @Column(nullable = false)
@@ -46,6 +45,9 @@ public class Product extends BaseEntity {
     @Size(max = 1000, message = "Description cannot exceed 1000 characters")
     private String description;
 
+    @Column(nullable = false)
+    private boolean active = true;
+
     @NotNull(message = "Base price is required")
     @DecimalMin(value = "0.01", message = "Price must be greater than zero")
     @Column(nullable = false, precision = 12, scale = 2)
@@ -54,8 +56,8 @@ public class Product extends BaseEntity {
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ProductVariant> productVariants = new ArrayList<>();
 
-    @ManyToOne 
-    @JoinColumn (name = "store_id",nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "store_id", nullable = false)
     private Store store;
 
 }

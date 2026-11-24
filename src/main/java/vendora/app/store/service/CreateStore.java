@@ -9,6 +9,8 @@ import vendora.app.store.dtos.StoreRequest;
 import vendora.app.store.dtos.StoreResponse;
 import vendora.app.store.util.Store;
 import vendora.app.store.util.StoreRepository;
+import vendora.app.storeOwner.util.StoreOwner;
+import vendora.app.storeOwner.util.StoreOwnerRepository;
 import vendora.app.util.ServiceUtil;
 import vendora.app.util.ValidationUtil;
 
@@ -16,9 +18,11 @@ import vendora.app.util.ValidationUtil;
 @RequiredArgsConstructor
 public class CreateStore {
     private final StoreRepository storeRepository;
+    private final StoreOwnerRepository storeOwnerRepository;
     @Transactional 
     public StoreResponse execute(StoreRequest request) {
         validateStoreRequest(request);
+        StoreOwner storeOwner = fetchStoreOwner(request.storeOwnerId());
         Address address = new Address();
         address.setCountry(request.country());
         address.setLGA(request.LGA());
@@ -30,10 +34,16 @@ public class CreateStore {
         store.setName(request.name());
         store.setPhoneNumber(request.phoneNumber());
         store.setAddress(address);
+        store.setStoreOwner(storeOwner);
         return StoreResponse.storeResponseToDto(storeRepository.save(store));
     }
 
+    private StoreOwner fetchStoreOwner(Long storeOwnerId){
+        return ServiceUtil.findOrThrow(storeOwnerRepository, storeOwnerId, "StoreOwner");
+    }
+
     private void validateStoreRequest(StoreRequest request) {
+        ValidationUtil.requirePositive(request.storeOwnerId(), "");
         ValidationUtil.requireNonBlank(request.LGA(), "LGA required");
         ValidationUtil.requireNonBlank(request.country(), "Country required");
         ValidationUtil.requireNonBlank(request.email(), "Email required");

@@ -1,6 +1,6 @@
 package vendora.app.store.util;
 
-import java.util.List;
+
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -56,9 +56,9 @@ public class StoreController {
 
     // DELETE STORE BY ID
     @ResponseStatus(HttpStatus.OK)
-    @DeleteMapping("/{storeID}")
-    public String deleteStoreByID(@PathVariable Long storeID) throws Exception {
-        return deleteStoreByID.execute(storeID);
+    @DeleteMapping("/{storeID}/{storeOwnerID}")
+    public String deleteStoreByID(@PathVariable Long storeID,@PathVariable  Long storeOwnerID) throws Exception {
+        return deleteStoreByID.execute(storeID,storeOwnerID);
     }
 
     // SEARCH STORES

@@ -7,9 +7,10 @@ public record AddressResponse(
     String state,
     String LGA,
     String town,
-    String zipcode
+    String zipcode,
+    String stateOfOrigin
 ) {
     public AddressResponse addressToDTo(Address address){
-        return new AddressResponse(address.getCountry(), address.getState(), address.getLGA(), address.getTown(), address.getZipcode());
+        return new AddressResponse(address.getCountry(), address.getState(), address.getLGA(), address.getTown(), address.getZipcode(),address.getStateOfOrigin());
     }
 }

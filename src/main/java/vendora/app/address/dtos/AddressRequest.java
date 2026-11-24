@@ -5,6 +5,8 @@ public record AddressRequest(
         String state,
         String LGA,
         String town,
-        String zipcode) {
+        String zipcode,
+        String stateofOrigin
+) {
 
 }

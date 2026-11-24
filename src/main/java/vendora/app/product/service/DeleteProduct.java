@@ -20,7 +20,7 @@ public class DeleteProduct {
             throw new BadRequestException("Product ID can't be null");
         }
         Product product = fetchProduct(productId);
-        productRepository.delete(product);
+        product.setActive(false);
         return "Product deleted successfully";
     }
 
