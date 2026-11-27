@@ -5,6 +5,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
 import vendora.app.address.util.Address;
+import vendora.app.exception.BadRequestException;
 import vendora.app.storeOwner.dtos.StoreOwnerRequest;
 import vendora.app.storeOwner.dtos.StoreOwnerResponse;
 import vendora.app.storeOwner.util.StoreOwner;
@@ -19,6 +20,9 @@ public class CreateStoreOwner {
 
     @Transactional
     public StoreOwnerResponse execute(StoreOwnerRequest request) {
+        if (request.dateOfBirth() == null) {
+            throw new BadRequestException("Date of birth is required");
+        }
         validateStoreOwnerData(request);
         User user = creatUser(request);
         Address address = creatAddress(request);
@@ -38,6 +42,12 @@ public class CreateStoreOwner {
         storeOwner.setBusinessRegistrationNumber(request.businessRegistrationNumber());
         storeOwner.setFirstName(request.firstName());
         storeOwner.setLastname(request.lastName());
+        storeOwner.setMiddleName(request.middleName());
+        storeOwner.setPhoneNumber(request.phoneNumber());
+        storeOwner.setDateOfBirth(request.dateOfBirth());
+        if (request.role() != null) {
+            storeOwner.setRole(request.role());
+        }
         return storeOwner;
     }
 
@@ -49,6 +59,7 @@ public class CreateStoreOwner {
     private void validateStoreOwnerData(StoreOwnerRequest request) {
         ValidationUtil.requireNonBlank(request.firstName(), "First name required");
         ValidationUtil.requireNonBlank(request.lastName(), "Last name required");
+        ValidationUtil.requireNonBlank(request.phoneNumber(), "phone number required");
         ValidationUtil.requireNonBlank(request.businessRegistrationNumber(), "BusinessRegistrationNumber required");
         ValidationUtil.requireNonBlank(request.email(), "Email required");
         ValidationUtil.requireValidEmail(request.email(), "Enter a valid email");

@@ -16,13 +16,16 @@ import vendora.app.storeOwner.util.StoreOwnerSpecification;
 public class StoreOwnerSearch {
     private final StoreOwnerRepository storeOwnerRepository;
 
-    public Page<StoreOwnerResponse> execute(String firstName, String lastName, String state, Pageable pageable) {
+    public Page<StoreOwnerResponse> execute(String firstName, String lastName, String state, String middleName,
+            Pageable pageable) {
         Specification<StoreOwner> specification = Specification.unrestricted();
 
         specification = specification
                 .and(StoreOwnerSpecification.hasFirstName(firstName))
                 .and(StoreOwnerSpecification.hasLastName(lastName))
-                .and(StoreOwnerSpecification.hasState(state));
+                .and(StoreOwnerSpecification.hasState(state))
+                .and(StoreOwnerSpecification.hasMiddleName(middleName));
+
         return storeOwnerRepository.findAll(specification, pageable).map(StoreOwnerResponse::toStoreOwnerResponse);
     }
 }

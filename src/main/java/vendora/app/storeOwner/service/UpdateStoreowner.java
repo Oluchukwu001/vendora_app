@@ -1,6 +1,7 @@
 package vendora.app.storeOwner.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
 import vendora.app.address.util.Address;
@@ -15,11 +16,13 @@ import vendora.app.util.ServiceUtil;
 public class UpdateStoreowner {
     private final StoreOwnerRepository storeOwnerRepository;
 
+    @Transactional
     public StoreOwnerResponse execute(Long id, StoreOwnerRequest request) {
         StoreOwner storeOwner = fetchStoreOwner(id);
         Address address = storeOwner.getAddress();
         ServiceUtil.setIfPresent(request.firstName(), storeOwner::setFirstName);
         ServiceUtil.setIfPresent(request.lastName(), storeOwner::setLastname);
+        ServiceUtil.setIfPresent(request.middleName(), storeOwner::setMiddleName);
         ServiceUtil.setIfPresent(request.country(), address::setCountry);
         ServiceUtil.setIfPresent(request.LGA(), address::setLGA);
         ServiceUtil.setIfPresent(request.state(), address::setState);
@@ -28,7 +31,9 @@ public class UpdateStoreowner {
         ServiceUtil.setIfPresent(request.zipcode(), address::setZipcode);
         ServiceUtil.setIfPresent(request.email(), storeOwner.getUser()::setEmail);
         ServiceUtil.setIfPresent(request.password(), storeOwner.getUser()::setPassword);
-        return StoreOwnerResponse.toStoreOwnerResponse(storeOwnerRepository.save(storeOwner));        
+        ServiceUtil.setIfPresent(request.phoneNumber(), storeOwner::setPhoneNumber);
+        ServiceUtil.setIfPresent(request.dateOfBirth(), storeOwner::setDateOfBirth);
+        return StoreOwnerResponse.toStoreOwnerResponse(storeOwnerRepository.save(storeOwner));
     }
 
     private StoreOwner fetchStoreOwner(Long storeOwnerId) {

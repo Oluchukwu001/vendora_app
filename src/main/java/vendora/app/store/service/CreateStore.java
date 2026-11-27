@@ -5,6 +5,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
 import vendora.app.address.util.Address;
+import vendora.app.exception.BadRequestException;
 import vendora.app.store.dtos.StoreRequest;
 import vendora.app.store.dtos.StoreResponse;
 import vendora.app.store.util.Store;
@@ -21,6 +22,9 @@ public class CreateStore {
     private final StoreOwnerRepository storeOwnerRepository;
     @Transactional 
     public StoreResponse execute(StoreRequest request) {
+        if(request.storeOwnerId() == null || request.storeOwnerId()<1){
+            throw new BadRequestException("Store owner ID must be postive");
+        }
         validateStoreRequest(request);
         StoreOwner storeOwner = fetchStoreOwner(request.storeOwnerId());
         Address address = new Address();

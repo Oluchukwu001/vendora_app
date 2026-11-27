@@ -1,6 +1,7 @@
 package vendora.app.storeOwner.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
 import vendora.app.storeOwner.dtos.StoreOwnerResponse;
@@ -12,6 +13,7 @@ import vendora.app.util.ServiceUtil;
 public class GetStoreOwner {
     private final StoreOwnerRepository storeOwnerRepository;
 
+    @Transactional(readOnly = true)
     public StoreOwnerResponse execute(Long storeOwnerId) {
         return StoreOwnerResponse
                 .toStoreOwnerResponse(ServiceUtil.findOrThrow(storeOwnerRepository, storeOwnerId, "StoreOwner"));

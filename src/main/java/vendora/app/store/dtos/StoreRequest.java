@@ -13,7 +13,6 @@ public record StoreRequest(
         @NotBlank String LGA,
         @NotBlank String town,
         @NotBlank String zipcode,
-        @NotBlank String stateOfOrigin,
         Long storeOwnerId
 ) {
 

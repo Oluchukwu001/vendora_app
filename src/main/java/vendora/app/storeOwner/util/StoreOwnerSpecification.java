@@ -17,9 +17,20 @@ public class StoreOwnerSpecification {
         if (firstName == null || firstName.isBlank()) {
             return Specification.unrestricted();
         }
-        return (root, query, cb) -> {
-            return cb.like(cb.lower(root.get("lastName")), "%" + firstName.toLowerCase() + "%");
-        };
+
+        return (root, query, cb) -> cb.like(
+                cb.lower(root.get("firstName")),
+                "%" + firstName.toLowerCase() + "%");
+    }
+
+    public static Specification<StoreOwner> hasMiddleName(String middleName) {
+        if (middleName == null || middleName.isBlank()) {
+            return Specification.unrestricted();
+        }
+
+        return (root, query, cb) -> cb.like(
+                cb.lower(root.get("firstName")),
+                "%" + middleName.toLowerCase() + "%");
     }
 
     public static Specification<StoreOwner> hasState(String state) {
@@ -27,8 +38,8 @@ public class StoreOwnerSpecification {
             return Specification.unrestricted();
         }
 
-        return (root, query, cb) -> {
-            return cb.like(cb.lower(root.get("address").get("State")), "%" + state + "%");
-        };
+        return (root, query, cb) -> cb.like(
+                cb.lower(root.get("address").get("state")),
+                "%" + state.toLowerCase() + "%");
     }
 }

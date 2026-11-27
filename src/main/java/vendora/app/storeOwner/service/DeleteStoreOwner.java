@@ -1,6 +1,7 @@
 package vendora.app.storeOwner.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
 import vendora.app.storeOwner.util.StoreOwner;
@@ -11,7 +12,7 @@ import vendora.app.util.ServiceUtil;
 @RequiredArgsConstructor
 public class DeleteStoreOwner {
     private final StoreOwnerRepository storeOwnerRepository;
-
+    @Transactional 
     public String execute(Long storeOwnerId) {
         if (storeOwnerId == null || storeOwnerId < 0) {
             throw new IllegalArgumentException("StoreOwner ID can't be null or less than zero");
