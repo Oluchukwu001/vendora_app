@@ -2,7 +2,8 @@ package vendora.app.cartItem.dtos;
 
 public record CartItemRequest(
     Long productVariantId,
-    int quantity
+    int quantity,
+    Long cartId
 ) {
     
 }
