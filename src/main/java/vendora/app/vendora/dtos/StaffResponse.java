@@ -7,6 +7,7 @@ import vendora.app.vendora.enums.PlatformRole;
 import vendora.app.vendora.util.VendoraStaff;
 
 public record StaffResponse(
+        Long id,
         String firstName,
         String lastName,
         String middleName,
@@ -22,7 +23,7 @@ public record StaffResponse(
         String jobTitle,
         LocalDate dateofBirth) {
     public static StaffResponse toVendoraStaff(VendoraStaff vendoraStaff) {
-        return new StaffResponse(vendoraStaff.getFirstName(), vendoraStaff.getLastName(), vendoraStaff.getMiddleName(),
+        return new StaffResponse(vendoraStaff.getId(),vendoraStaff.getFirstName(), vendoraStaff.getLastName(), vendoraStaff.getMiddleName(),
                 vendoraStaff.getPhoneNumber(), vendoraStaff.getAddress().getCountry(),
                 vendoraStaff.getAddress().getState(), vendoraStaff.getAddress().getLGA(),
                 vendoraStaff.getAddress().getTown(), vendoraStaff.getAddress().getZipcode(),
