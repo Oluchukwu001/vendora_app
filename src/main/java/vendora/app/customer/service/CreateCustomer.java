@@ -51,7 +51,7 @@ public class CreateCustomer {
         address.setLGA(request.LGA());
         address.setTown(request.town());
         address.setZipcode(request.zipcode());
-        address.setStateOfOrigin(request.stateofOrigin());
+        address.setStateOfOrigin(request.stateOfOrigin());
 
         // 6. Create Cart
         Cart cart = new Cart();
@@ -83,7 +83,7 @@ public class CreateCustomer {
         ValidationUtil.requireNonBlank(request.email(), "Email required");
         ValidationUtil.requireValidEmail(request.email(), "Enter a valid email");
 
-        ValidationUtil.requireNonBlank(request.stateofOrigin(), "State of origin required");
+        ValidationUtil.requireNonBlank(request.stateOfOrigin(), "State of origin required");
         ValidationUtil.requireNonBlank(request.town(), "Town required");
 
         ValidationUtil.requireNonBlank(request.firstName(), "First name required");

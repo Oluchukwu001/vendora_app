@@ -13,7 +13,7 @@ public record CustomerRequest(
         String LGA,
         String town,
         String zipcode,
-        String stateofOrigin,
+        String stateOfOrigin,
         String password
     ) {
 

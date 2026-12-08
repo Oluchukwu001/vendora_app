@@ -41,7 +41,7 @@ public class CreateStoreOwner {
         StoreOwner storeOwner = new StoreOwner();
         storeOwner.setBusinessRegistrationNumber(request.businessRegistrationNumber());
         storeOwner.setFirstName(request.firstName());
-        storeOwner.setLastname(request.lastName());
+        storeOwner.setLastName(request.lastName());
         storeOwner.setMiddleName(request.middleName());
         storeOwner.setPhoneNumber(request.phoneNumber());
         storeOwner.setDateOfBirth(request.dateOfBirth());

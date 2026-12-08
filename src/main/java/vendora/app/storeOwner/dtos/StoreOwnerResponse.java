@@ -26,7 +26,7 @@ public record StoreOwnerResponse(
                 return new StoreOwnerResponse(storeOwner.getId(), storeOwner.getUser().getEmail(),
                                 storeOwner.getPhoneNumber(),
                                 storeOwner.getBusinessRegistrationNumber(), storeOwner.getFirstName(),
-                                storeOwner.getLastname(), storeOwner.getMiddleName(),
+                                storeOwner.getLastName(), storeOwner.getMiddleName(),
                                 storeOwner.getAddress().getCountry(),
                                 storeOwner.getAddress().getState(), storeOwner.getAddress().getLGA(),
                                 storeOwner.getAddress().getTown(), storeOwner.getAddress().getZipcode(),

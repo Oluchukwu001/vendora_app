@@ -37,7 +37,7 @@ public class StoreOwner extends BaseEntity {
     private String phoneNumber;
 
     @Column(name = "last_name", nullable = false)
-    private String lastname;
+    private String lastName;
 
     @Column(name = "date_of_birth", nullable = false)
     @NotNull (message = "Date of birth is required")

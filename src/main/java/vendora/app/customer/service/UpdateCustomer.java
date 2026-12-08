@@ -55,7 +55,7 @@ public class UpdateCustomer {
         ServiceUtil.setIfPresent(request.LGA(), customer.getAddress()::setLGA);
         ServiceUtil.setIfPresent(request.town(), customer.getAddress()::setTown);
         ServiceUtil.setIfPresent(request.zipcode(), customer.getAddress()::setZipcode);
-        ServiceUtil.setIfPresent(request.stateofOrigin(), customer.getAddress()::setStateOfOrigin);
+        ServiceUtil.setIfPresent(request.stateOfOrigin(), customer.getAddress()::setStateOfOrigin);
 
         return CustomerResponse.toCustomerResponse(
                 customerRepository.save(customer));

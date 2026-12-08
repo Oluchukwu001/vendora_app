@@ -21,7 +21,7 @@ public class UpdateStoreowner {
         StoreOwner storeOwner = fetchStoreOwner(id);
         Address address = storeOwner.getAddress();
         ServiceUtil.setIfPresent(request.firstName(), storeOwner::setFirstName);
-        ServiceUtil.setIfPresent(request.lastName(), storeOwner::setLastname);
+        ServiceUtil.setIfPresent(request.lastName(), storeOwner::setLastName);
         ServiceUtil.setIfPresent(request.middleName(), storeOwner::setMiddleName);
         ServiceUtil.setIfPresent(request.country(), address::setCountry);
         ServiceUtil.setIfPresent(request.LGA(), address::setLGA);
